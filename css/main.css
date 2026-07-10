@@ -250,13 +250,8 @@ a:focus-visible,
 	gap: 2rem;
 }
 
-.welcome__text {
-	text-align: center;
-}
-
 .welcome__text h2 {
 	max-width: 20ch;
-	margin-inline: auto;
 }
 
 .welcome__gallery {
@@ -330,48 +325,39 @@ a:focus-visible,
 /* =========================================
    Highlights (Menu / Locations)
    ========================================= */
-.highlights__inner {
-	display: grid;
-	gap: 0;
+.highlights {
+	position: relative;
+	background-image: url('../images/coffee-shop.jpeg');
+	background-size: cover;
+	background-position: center;
 }
 
-.highlights__card {
+.highlights::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background-color: rgba(0, 0, 0, 0.45);
+}
+
+.highlights__inner {
 	position: relative;
+	display: grid;
+	gap: 2rem;
+}
+
+.highlights__col {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
 	gap: 1rem;
-	min-height: 360px;
-	padding: 2rem;
+	min-height: 280px;
+	padding: 2.5rem 2rem;
 	color: var(--color-white);
 	text-align: center;
-	background-size: cover;
-	background-position: center;
 }
 
-.highlights__card::before {
-	content: '';
-	position: absolute;
-	inset: 0;
-	background-color: rgba(0, 0, 0, 0.45);
-	z-index: 0;
-}
-
-.highlights__card > * {
-	position: relative;
-	z-index: 1;
-}
-
-.highlights__card--menu {
-	background-image: url('../images/coffee-shop.jpeg');
-}
-
-.highlights__card--locations {
-	background-image: url('../images/three-cups.jpeg');
-}
-
-.highlights__card .eyebrow {
+.highlights__col .eyebrow {
 	color: var(--color-gold);
 }
 
@@ -616,8 +602,8 @@ a:focus-visible,
 		padding-block: 6rem;
 	}
 
-	.highlights__card {
-		min-height: 460px;
+	.highlights__col {
+		min-height: 480px;
 		padding: 3rem;
 	}
 }
